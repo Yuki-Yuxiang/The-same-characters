@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the-same-characters"
+version = "0.1.0"
+description = "Find matching bazi comments from Bilibili image comments and expose as Doubao plugin API"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "requests>=2.32.0",
+  "pydantic>=2.7.0",
+  "pillow>=10.0.0",
+  "pytesseract>=0.3.10"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-q"

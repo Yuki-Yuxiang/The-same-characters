@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <EditText
+            android:id="@+id/baseUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="服务地址，如 https://your-domain.com" />
+
+        <EditText
+            android:id="@+id/videoUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="B站视频链接" />
+
+        <EditText
+            android:id="@+id/targetBazi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="目标八字，如 甲子-乙丑-丙寅-丁卯" />
+
+        <Button
+            android:id="@+id/searchBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="查找同八字评论" />
+
+        <TextView
+            android:id="@+id/result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="16dp"
+            android:text="结果会显示在这里" />
+    </LinearLayout>
+</ScrollView>

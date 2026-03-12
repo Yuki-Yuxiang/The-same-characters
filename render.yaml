@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: bazi-comment-matcher
+    env: docker
+    plan: free
+    autoDeploy: true

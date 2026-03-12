@@ -1,0 +1,61 @@
+openapi: 3.0.1
+info:
+  title: Bazi Comment Matcher Plugin
+  version: 0.1.0
+  description: 抓取B站评论区中的八字图片，查找与目标八字相同的评论并返回跳转链接。
+servers:
+  - url: https://your-domain.example.com
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: 健康检查
+      responses:
+        '200':
+          description: ok
+  /match:
+    post:
+      operationId: matchCommentsByBazi
+      summary: 按目标八字匹配评论
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [video_url, target_bazi]
+              properties:
+                video_url:
+                  type: string
+                  description: B站视频链接（需包含BV号）
+                target_bazi:
+                  type: string
+                  description: 如 甲子-乙丑-丙寅-丁卯
+                max_pages:
+                  type: integer
+                  minimum: 1
+                  maximum: 20
+                  default: 3
+      responses:
+        '200':
+          description: 匹配成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  normalized_target_bazi:
+                    type: string
+                  matches:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        comment_id:
+                          type: integer
+                        username:
+                          type: string
+                        bazi:
+                          type: string
+                        jump_url:
+                          type: string

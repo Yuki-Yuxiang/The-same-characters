@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "B站八字评论匹配",
+  "name_for_model": "bazi_comment_matcher",
+  "description_for_human": "输入B站视频链接和目标八字，返回评论区中同八字评论的跳转链接。",
+  "description_for_model": "Use this plugin to find comments in a Bilibili video comment section where image OCR bazi matches a target bazi.",
+  "api": {
+    "type": "openapi",
+    "url": "https://your-domain.example.com/.well-known/openapi.yaml"
+  },
+  "auth": {
+    "type": "none"
+  },
+  "logo_url": "https://your-domain.example.com/logo.png",
+  "contact_email": "support@example.com",
+  "legal_info_url": "https://your-domain.example.com/legal"
+}
